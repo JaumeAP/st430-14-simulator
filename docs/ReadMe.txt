@@ -70,9 +70,9 @@ What is contained in the package?
 			|
 	    ->lib/     // (external dependencies)
 						|
-						->asdcplib		// (MXF Parser)
-						|
-						->tinyxml			// (XML Parser)
+						->tinyxml			// (XML Parser, submodule)
+
+ASDCPLib (MXF Parser) is not part of this tree: it is an installed package, see below.
 
 Several source files under src/server/SS are copied from the Boost Software
 Library and are licensed under the license at src/server/SS/LICENSE_1_0.txt.
@@ -83,9 +83,15 @@ What else is required?
 SMPTE Sync depends on external third party libraries. The libraries that are
 used are ASDCPLib, Boost, TinyXML and Google Test.
 
-ASCDPLib and TinyXML are managed as submodules. They are downloaded when
-cloning the repo using `git clone --recurse-submodules` or after cloning using
+TinyXML is managed as a submodule. It is downloaded when cloning the repo using
+`git clone --recurse-submodules` or after cloning using
 `git submodule init; git submodule update`.
+
+ASDCPLib 2.13.5 is not a submodule. It is an external package with a CMake
+config (asdcplibConfig.cmake), found through CMAKE_PREFIX_PATH. Source:
+https://github.com/JaumeAP/asdcplib. Install it to a prefix and point the
+configure step at that prefix:
+cmake -S . -B build -DCMAKE_PREFIX_PATH=<asdcplib prefix>
 
 Google Test is automatically installed by the build script.
 
