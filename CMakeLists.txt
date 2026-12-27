@@ -12,10 +12,9 @@ find_package(Boost COMPONENTS date_time log)
 include_directories(${Boost_INCLUDE_DIR})
 add_definitions( /DBOOST_ALL_NO_LIB )
 
-# import asdcplib
+# import asdcplib (installed package, found through CMAKE_PREFIX_PATH)
 
-add_subdirectory(lib/asdcplib)
-include_directories(lib/asdcplib/src)
+find_package(asdcplib 2.13.5 CONFIG REQUIRED)
 
 if(WIN32)
 	add_definitions(/DKM_WIN32 /D_CONSOLE /DASDCP_PLATFORM=\"win32\" /D_CRT_SECURE_NO_WARNINGS /D_CRT_NONSTDC_NO_WARNINGS)

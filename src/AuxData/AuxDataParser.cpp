@@ -43,12 +43,27 @@
 
 namespace SMPTE_SYNC
 {
+#ifdef USE_ASDCP
+    namespace
+    {
+        // Static, so the reference handed to MXFReader stays valid for the reader's whole lifetime.
+        const Kumu::FileReaderFactory& defaultFileReaderFactory()
+        {
+            static const Kumu::FileReaderFactory factory;
+            return factory;
+        }
+    }
+#endif
+
     AuxDataParser::AuxDataParser(int32_t iStartFrame
                                  , int32_t iEndFrame
                                  , const std::string &iAuxDataFilePath) :
           path_(iAuxDataFilePath)
         , startFrame_(iStartFrame)
         , endFrame_(iEndFrame)
+#ifdef USE_ASDCP
+        , r(defaultFileReaderFactory())
+#endif
     {
         SMPTE_SYNC_LOG << "AuxDataParser::AuxDataParser";
         SMPTE_SYNC_LOG << "iAuxDataFilePath = " << iAuxDataFilePath;
