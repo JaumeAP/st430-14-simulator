@@ -104,7 +104,7 @@ CMake is used to build the library.
 
 mkdir build
 cd build
-cmake ..
+cmake .. -DCMAKE_PREFIX_PATH=<asdcplib prefix>
 make
 ctest
 
